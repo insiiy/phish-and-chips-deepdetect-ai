@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="PHISH & CHIPS — TTTN3133 Secure Programming | Project Portfolio">
 <title>PHISH & CHIPS | Secure Programming | Project Portfolio</title>
+
 <style>
 :root{
  --navy:#263746;
@@ -17,167 +19,957 @@
  --white:#FFFFFF;
  --shadow:0 8px 24px rgba(38,55,70,.07)
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65;font-size:14px}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:82px
+}
+
+body{
+ margin:0;
+ background:var(--paper);
+ color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.65;
+ font-size:14px
+}
+
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-nav{max-width:1180px;margin:auto;padding:15px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.logo{font-weight:800;color:var(--navy);font-size:14px;letter-spacing:.5px}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(255,255,255,.97);
+ border-bottom:1px solid var(--line)
+}
+
+nav{
+ max-width:1180px;
+ margin:auto;
+ padding:15px 24px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px
+}
+
+.logo{
+ font-weight:800;
+ color:var(--navy);
+ font-size:14px;
+ letter-spacing:.5px
+}
+
 .logo span{color:var(--blue)}
 .brand-divider{color:#aab7c8!important;padding:0 5px}
+
 .navlinks{display:flex;gap:19px;flex-wrap:wrap}
 .navlinks a{font-size:12px;color:#596b82;font-weight:700}
 .navlinks a:hover{color:var(--blue)}
+
 .wrap{max-width:1160px;margin:auto;padding:0 24px}
-.hero{padding:70px 0 58px;background:linear-gradient(110deg,#e8eff9 0%,#f7f9fc 70%,#edf3fa 100%);border-bottom:1px solid var(--line)}
-.hero-inner{display:grid;grid-template-columns:1.5fr .7fr;gap:36px;align-items:center}
-.eyebrow,.section-label{display:inline-block;color:var(--blue);background:var(--blue-soft);border:1px solid #d4e1f4;border-radius:4px;padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
-h1{font-size:clamp(31px,4.8vw,48px);line-height:1.14;margin:16px 0 13px;color:var(--navy);letter-spacing:-.8px}
-h2{font-size:25px;line-height:1.3;margin:10px 0 13px;color:var(--navy)}
-h3{font-size:15px;line-height:1.4;margin:8px 0 10px;color:var(--navy)}
+
+.hero{
+ padding:70px 0 58px;
+ background:linear-gradient(120deg,#F4EAE2 0%,#FFFFFF 72%);
+ border-bottom:1px solid var(--line)
+}
+
+.hero-inner{
+ display:grid;
+ grid-template-columns:1.5fr .7fr;
+ gap:36px;
+ align-items:center
+}
+
+.eyebrow,.section-label{
+ display:inline-block;
+ color:var(--blue);
+ background:var(--blue-soft);
+ border:1px solid #E8D2C5;
+ border-radius:999px;
+ padding:5px 10px;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.2px;
+ text-transform:uppercase
+}
+
+h1{
+ font-size:clamp(31px,4.8vw,48px);
+ line-height:1.14;
+ margin:16px 0 13px;
+ color:var(--navy);
+ letter-spacing:-.8px
+}
+
+h2{
+ font-size:25px;
+ line-height:1.3;
+ margin:10px 0 13px;
+ color:var(--navy)
+}
+
+h3{
+ font-size:15px;
+ line-height:1.4;
+ margin:8px 0 10px;
+ color:var(--navy)
+}
+
 p{margin:8px 0;color:var(--muted)}
 .hero p{max-width:720px;font-size:15px}
-.hero-aside{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow)}
-.hero-aside .number{font-size:34px;font-weight:800;color:var(--blue);line-height:1.1}
-.hero-aside .aside-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.hero-aside hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+
+.hero-aside{
+ background:#FFFFFF;
+ border:1px solid var(--line);
+ border-top:4px solid var(--blue);
+ border-radius:10px;
+ padding:22px;
+ box-shadow:var(--shadow)
+}
+
+.hero-aside .number{
+ font-size:34px;
+ font-weight:800;
+ color:var(--blue);
+ line-height:1.1
+}
+
+.hero-aside .aside-label{
+ font-size:11px;
+ color:var(--muted);
+ text-transform:uppercase;
+ letter-spacing:1px
+}
+
+.hero-aside hr{
+ border:0;
+ border-top:1px solid var(--line);
+ margin:15px 0
+}
+
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.pill{background:#fff;border:1px solid var(--line);border-radius:4px;padding:6px 10px;color:#52647b;font-size:11px}
+
+.pill{
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:4px;
+ padding:6px 10px;
+ color:#52647b;
+ font-size:11px
+}
+
 section{padding:46px 0 50px}
 .section-head{margin-bottom:21px}
 .section-head p{max-width:900px}
-section .section-label{color:var(--navy);background:var(--blue-soft);border-color:#E8D2C5}
-.panel{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:20px;box-shadow:var(--shadow)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:18px;min-width:0;box-shadow:var(--shadow);border-top:3px solid #6d94cf}
-.grid .card:nth-child(3n+2),.grid .card:nth-child(3n){border-top-color:var(--blue)}
+
+section .section-label{
+ color:var(--navy);
+ background:var(--blue-soft);
+ border-color:#E8D2C5
+}
+
+.panel{
+ background:var(--white);
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:20px;
+ box-shadow:var(--shadow)
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px
+}
+
+.card{
+ background:var(--white);
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:18px;
+ min-width:0;
+ box-shadow:var(--shadow);
+ border-top:3px solid #6d94cf
+}
+
+.grid .card:nth-child(3n+2),
+.grid .card:nth-child(3n){
+ border-top-color:var(--blue)
+}
+
 .card p{font-size:12px}
-.member-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.member strong{display:block;color:var(--navy);font-size:13px}
-.member .matric{color:var(--blue);font-size:11px;font-weight:700}
+
+.member-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:13px
+}
+
+.member strong{
+ display:block;
+ color:var(--navy);
+ font-size:13px
+}
+
+.member .matric{
+ color:var(--blue);
+ font-size:11px;
+ font-weight:700
+}
+
 .member p{font-size:11px}
-.tag{display:inline-block;color:var(--blue);background:var(--blue-soft);border:1px solid #d5e2f4;border-radius:4px;padding:4px 8px;font-size:10px;font-weight:800}
-.grid .card .tag{color:var(--navy);background:var(--blue-soft);border-color:#E8D2C5}
-.video-box{height:135px;background:#f0f4f9;border:1px dashed #bdcadd;border-radius:6px;margin:13px 0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#75859a;font-size:11px}
-iframe.video{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;margin:13px 0}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.button{display:inline-block;background:var(--navy);color:#fff;padding:8px 13px;border-radius:5px;font-size:11px;font-weight:800}
-.button:hover{background:var(--blue);text-decoration:none}
-.button.secondary{background:#f1f5fa;color:#425a78;border:1px solid var(--line)}
-.placeholder{color:#a36d25;font-style:italic}
-.reflection{background:#f7f9fc;border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:13px}
-.reflection strong{display:block;color:#52647b;font-size:10px;letter-spacing:.8px;margin-bottom:4px}
+
+.tag{
+ display:inline-block;
+ color:var(--blue);
+ background:var(--blue-soft);
+ border:1px solid #E8D2C5;
+ border-radius:4px;
+ padding:4px 8px;
+ font-size:10px;
+ font-weight:800
+}
+
+.grid .card .tag{
+ color:var(--navy);
+ background:var(--blue-soft);
+ border-color:#E8D2C5
+}
+
+iframe.video{
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:6px;
+ margin:13px 0;
+ background:#f0f4f9
+}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:14px
+}
+
+.button{
+ display:inline-block;
+ background:var(--navy);
+ color:#fff;
+ padding:8px 13px;
+ border-radius:5px;
+ font-size:11px;
+ font-weight:800
+}
+
+.button:hover{
+ background:#354D60;
+ text-decoration:none
+}
+
+.button.secondary{
+ background:#FFFFFF;
+ color:var(--navy);
+ border:1px solid var(--line)
+}
+
+.placeholder{
+ color:#a36d25;
+ font-style:italic
+}
+
+.reflection{
+ background:#f7f9fc;
+ border:1px solid var(--line);
+ border-radius:6px;
+ padding:12px;
+ margin-top:13px
+}
+
+.reflection strong{
+ display:block;
+ color:#52647b;
+ font-size:10px;
+ letter-spacing:.8px;
+ margin-bottom:4px
+}
+
 .skills{display:flex;flex-wrap:wrap;gap:8px}
-.skills span{background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 11px;color:#52647b;font-size:11px}
-.skills span{background:var(--blue-soft);border-color:#E8D2C5;color:var(--navy)}
-.role-table{width:100%;border-collapse:collapse;background:#fff;margin-top:15px}
-.role-table th,.role-table td{text-align:left;padding:13px;border-bottom:1px solid var(--line);vertical-align:top}
-.role-table th{background:#edf2f9;color:var(--navy);font-size:12px}
-.role-table td{color:#5e6d80;font-size:12px}
-.role-table td:first-child{font-weight:700;color:#344b68}
-footer{background:var(--navy);padding:28px 0;margin-top:20px;text-align:center;color:#d8e2f0;font-size:11px}
+
+.skills span{
+ background:var(--blue-soft);
+ border:1px solid #E8D2C5;
+ border-radius:4px;
+ padding:7px 11px;
+ color:var(--navy);
+ font-size:11px
+}
+
+.role-table{
+ width:100%;
+ border-collapse:collapse;
+ background:#fff;
+ margin-top:15px
+}
+
+.role-table th,.role-table td{
+ text-align:left;
+ padding:13px;
+ border-bottom:1px solid var(--line);
+ vertical-align:top
+}
+
+.role-table th{
+ background:#edf2f9;
+ color:var(--navy);
+ font-size:12px
+}
+
+.role-table td{
+ color:#5e6d80;
+ font-size:12px
+}
+
+.role-table td:first-child{
+ font-weight:700;
+ color:#344b68
+}
+
+footer{
+ background:var(--navy);
+ padding:28px 0;
+ margin-top:20px;
+ text-align:center;
+ color:#FFFFFF;
+ font-size:11px
+}
+
 footer strong{color:#fff}
 footer p{color:#c1cee0}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-inner{grid-template-columns:1fr .55fr}}
-@media(max-width:650px){nav{align-items:flex-start;flex-direction:column;padding:12px 18px}.navlinks{gap:12px}.wrap{padding:0 17px}.grid,.member-grid,.hero-inner{grid-template-columns:1fr}.hero{padding-top:45px}h2{font-size:21px}.role-table{min-width:720px}.table-wrap{overflow-x:auto}.hero-aside{max-width:420px}}
-.hero{background:linear-gradient(120deg,#F4EAE2 0%,#FFFFFF 72%)}
-.hero-aside{background:#FFFFFF;border-top:4px solid var(--blue)}
-.hero-aside .number{color:var(--blue)}
-.section-head h2:before{background:var(--blue)}
-.button{background:var(--navy)}
-.button:hover{background:#354D60}
-.button.secondary{background:#FFFFFF;color:var(--navy);border-color:var(--line)}
-.card{background:#FFFFFF}
-.tag,.section-label{border-radius:999px}
-footer{background:var(--navy);color:#FFFFFF}
-body{background:var(--paper);color:var(--ink)}
+
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-inner{grid-template-columns:1fr .55fr}
+}
+
+@media(max-width:650px){
+ nav{
+  align-items:flex-start;
+  flex-direction:column;
+  padding:12px 18px
+ }
+ .navlinks{gap:12px}
+ .wrap{padding:0 17px}
+ .grid,.member-grid,.hero-inner{grid-template-columns:1fr}
+ .hero{padding-top:45px}
+ h2{font-size:21px}
+ .role-table{min-width:720px}
+ .table-wrap{overflow-x:auto}
+ .hero-aside{max-width:420px}
+}
 </style>
 </head>
+
 <body>
-<header><nav>
- <a class="logo" href="#home">PHISH &amp; CHIPS <span class="brand-divider">/</span> PROJECT PORTFOLIO</a>
+
+<header>
+<nav>
+ <a class="logo" href="#home">
+  PHISH &amp; CHIPS <span class="brand-divider">/</span> PROJECT PORTFOLIO
+ </a>
+
  <div class="navlinks">
-  <a href="#home">Home</a><a href="#group">Group</a><a href="#scenario">Scenario</a>
-  <a href="#labs">Labs</a><a href="#projects">Projects</a><a href="#reflection">Reflection</a>
-  <a href="#skills">Skills</a><a href="#resources">Resources</a>
+  <a href="#home">Home</a>
+  <a href="#group">Group</a>
+  <a href="#scenario">Scenario</a>
+  <a href="#labs">Labs</a>
+  <a href="#projects">Projects</a>
+  <a href="#reflection">Reflection</a>
+  <a href="#skills">Skills</a>
+  <a href="#resources">Resources</a>
  </div>
-</nav></header>
+</nav>
+</header>
+
 <main>
-<section class="hero" id="home"><div class="wrap hero-inner">
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="wrap hero-inner">
+
  <div>
   <span class="eyebrow">TTTN3133 · Secure Programming · Set 4</span>
+
   <h1>PHISH &amp; CHIPS<br>Project Portfolio</h1>
-  <p>A record of our Secure Programming case study, technical investigations, vulnerability demonstrations and security improvements for the DeepDetect AI platform.</p>
-  <div class="meta"><span class="pill">Case Study 8</span><span class="pill">DeepDetect AI</span><span class="pill">Universiti Kebangsaan Malaysia</span></div>
-  <div class="actions"><a class="button" href="https://github.com/insiiy/phish-and-chips-deepdetect-ai" target="_blank" rel="noopener">View Group Repository</a></div>
+
+  <p>
+   A record of our Secure Programming case study, technical investigations,
+   vulnerability demonstrations and security improvements for the DeepDetect AI platform.
+  </p>
+
+  <div class="meta">
+   <span class="pill">Case Study 8</span>
+   <span class="pill">DeepDetect AI</span>
+   <span class="pill">Universiti Kebangsaan Malaysia</span>
+  </div>
+
+  <div class="actions">
+   <a class="button"
+      href="https://github.com/insiiy/phish-and-chips-deepdetect-ai"
+      target="_blank" rel="noopener">
+      View Group Repository
+   </a>
+  </div>
  </div>
+
  <aside class="hero-aside">
   <div class="aside-label">Project overview</div>
-  <div class="number">06</div><p>Security flaws investigated</p>
+  <div class="number">06</div>
+  <p>Security flaws investigated</p>
+
   <hr>
+
   <div class="aside-label">Course instructor</div>
   <strong>Ts. Dr. Nur Hanis Sabrina Suhaimi</strong>
+
   <hr>
+
   <div class="aside-label">Team</div>
   <strong>PHISH &amp; CHIPS · Set 4</strong>
  </aside>
-</div></section>
 
-<section id="group"><div class="wrap">
- <div class="section-head"><span class="section-label">Our team</span><h2>Group Members</h2><p>PHISH &amp; CHIPS · TTTN3133 Secure Programming · Set 4</p></div>
+</div>
+</section>
+
+<!-- GROUP MEMBERS -->
+<section id="group">
+<div class="wrap">
+
+ <div class="section-head">
+  <span class="section-label">Our team</span>
+  <h2>Group Members</h2>
+  <p>PHISH &amp; CHIPS · TTTN3133 Secure Programming · Set 4</p>
+ </div>
+
  <div class="member-grid">
-  <article class="card member"><strong>Yelfazira Binti Zulmi</strong><span class="matric">A216320</span><p>Role: <span class="placeholder">Confirm member assignment</span><br>Contribution: <span class="placeholder">Add contribution</span></p></article>
-  <article class="card member"><strong>Husna Farzanah Binti Hairul Nizam</strong><span class="matric">A216346</span><p>Role: <span class="placeholder">Confirm member assignment</span><br>Contribution: <span class="placeholder">Add contribution</span></p></article>
-  <article class="card member"><strong>Insiya Binti Juzar Ali</strong><span class="matric">A216554</span><p>Role: Ahli 4 — API &amp; Crypto Specialist<br>Contribution: Flaw 5 (JWT verification and hardcoded secrets), SAST scanning, false-positive filtering and SAST audit report.</p></article>
-  <article class="card member"><strong>Sharmanishaa A/P Anbananthan</strong><span class="matric">A216743</span><p>Role: <span class="placeholder">Confirm member assignment</span><br>Contribution: <span class="placeholder">Add contribution</span></p></article>
- </div>
- <div class="panel" style="margin-top:14px"><p><strong>Programme:</strong> Computer Science, Faculty of Information Science and Technology (FTSM), UKM.</p><p><strong>Instructor:</strong> Ts. Dr. Nur Hanis Sabrina Suhaimi.</p></div>
-</div></section>
 
-<section id="scenario"><div class="wrap">
- <div class="section-head"><span class="section-label">Case study 8</span><h2>Scenario Overview</h2><p><strong>DeepDetect AI – Deepfake Forensics &amp; Synthetic Media Authentication Platform.</strong> This case study examines security weaknesses in a platform designed to analyse media and authenticate synthetic content. Our team investigates six vulnerabilities, demonstrates their impact in a controlled environment, and applies secure coding practices to reduce the risks.</p></div>
+  <article class="card member">
+   <strong>Yelfazira Binti Zulmi</strong>
+   <span class="matric">A216320</span>
+   <p>
+    Role: <span class="placeholder">Confirm member assignment</span><br>
+    Contribution: <span class="placeholder">Add contribution</span>
+   </p>
+  </article>
+
+  <article class="card member">
+   <strong>Husna Farzanah Binti Hairul Nizam</strong>
+   <span class="matric">A216346</span>
+   <p>
+    Role: <span class="placeholder">Confirm member assignment</span><br>
+    Contribution: <span class="placeholder">Add contribution</span>
+   </p>
+  </article>
+
+  <article class="card member">
+   <strong>Insiya Binti Juzar Ali</strong>
+   <span class="matric">A216554</span>
+   <p>
+    Role: Ahli 4 — API &amp; Crypto Specialist<br>
+    Contribution: Flaw 5 (JWT verification and hardcoded secrets),
+    SAST scanning, false-positive filtering and SAST audit report.
+   </p>
+  </article>
+
+  <!-- UPDATED: AHLI 1 -->
+  <article class="card member">
+   <strong>Sharamanishaa A/P Anbananthan</strong>
+   <span class="matric">A216743</span>
+   <p>
+    <strong>Role:</strong> Ahli 1 — Security Architect<br>
+    <strong>Contribution:</strong> Flaw 2 (BOLA/IDOR), Data Flow Diagram (DFD),
+    Trust Boundary identification, STRIDE Threat Matrix,
+    RBAC and Complete Mediation.
+   </p>
+  </article>
+
+ </div>
+
+ <div class="panel" style="margin-top:14px">
+  <p><strong>Programme:</strong> Computer Science, Faculty of Information Science and Technology (FTSM), UKM.</p>
+  <p><strong>Instructor:</strong> Ts. Dr. Nur Hanis Sabrina Suhaimi.</p>
+ </div>
+
+</div>
+</section>
+
+<!-- SCENARIO -->
+<section id="scenario">
+<div class="wrap">
+
+ <div class="section-head">
+  <span class="section-label">Case study 8</span>
+  <h2>Scenario Overview</h2>
+
+  <p>
+   <strong>DeepDetect AI – Deepfake Forensics &amp; Synthetic Media Authentication Platform.</strong>
+   This case study examines security weaknesses in a platform designed to analyse
+   media and authenticate synthetic content. Our team investigates six vulnerabilities,
+   demonstrates their impact in a controlled environment, and applies secure coding
+   practices to reduce the risks.
+  </p>
+ </div>
+
  <div class="grid">
-  <article class="card"><span class="tag">Problem statement</span><h3>Security weaknesses</h3><p>Weak authentication, authorisation and input handling can expose sensitive platform functions and data to unauthorised access or manipulation.</p></article>
-  <article class="card"><span class="tag">Project objective</span><h3>Identify and mitigate</h3><p>We aim to understand each vulnerability, demonstrate its impact, implement an appropriate mitigation and test the secure behaviour.</p></article>
-  <article class="card"><span class="tag">Project repository</span><h3>Source code</h3><p>Access the shared PHISH &amp; CHIPS repository for the project implementation.</p><div class="actions"><a class="button" href="https://github.com/insiiy/phish-and-chips-deepdetect-ai" target="_blank" rel="noopener">View on GitHub</a></div></article>
- </div>
-</div></section>
 
-<section id="labs"><div class="wrap">
- <div class="section-head"><span class="section-label">Practical activities</span><h2>Labs</h2><p>Add the actual lab titles, descriptions, YouTube Unlisted videos and 2–3 sentence reflections required for your course.</p></div>
+  <article class="card">
+   <span class="tag">Problem statement</span>
+   <h3>Security weaknesses</h3>
+   <p>
+    Weak authentication, authorisation and input handling can expose sensitive
+    platform functions and data to unauthorised access or manipulation.
+   </p>
+  </article>
+
+  <article class="card">
+   <span class="tag">Project objective</span>
+   <h3>Identify and mitigate</h3>
+   <p>
+    We aim to understand each vulnerability, demonstrate its impact,
+    implement an appropriate mitigation and test the secure behaviour.
+   </p>
+  </article>
+
+  <article class="card">
+   <span class="tag">Project repository</span>
+   <h3>Source code</h3>
+   <p>
+    Access the shared PHISH &amp; CHIPS repository for the project implementation.
+   </p>
+
+   <div class="actions">
+    <a class="button"
+       href="https://github.com/insiiy/phish-and-chips-deepdetect-ai"
+       target="_blank" rel="noopener">
+       View on GitHub
+    </a>
+   </div>
+  </article>
+
+ </div>
+</div>
+</section>
+
+<!-- LABS -->
+<section id="labs">
+<div class="wrap">
+
+ <div class="section-head">
+  <span class="section-label">Practical activities</span>
+  <h2>Labs</h2>
+  <p>
+   Add the actual lab titles, descriptions, YouTube Unlisted videos
+   and 2–3 sentence reflections required for your course.
+  </p>
+ </div>
+
  <div class="grid">
-  <article class="card"><span class="tag">Lab 1</span><h3 class="placeholder">[Lab title]</h3><p>[Short description of the lab activity and what you practised.]</p><div class="video-box">YouTube video for Lab 1</div><div class="reflection"><strong>REFLECTION</strong><span class="placeholder">Add 2–3 sentences about what you learned.</span></div></article>
-  <article class="card"><span class="tag">Lab 2</span><h3 class="placeholder">[Lab title]</h3><p>[Short description of the lab activity and what you practised.]</p><div class="video-box">YouTube video for Lab 2</div><div class="reflection"><strong>REFLECTION</strong><span class="placeholder">Add 2–3 sentences about what you learned.</span></div></article>
- </div>
-</div></section>
 
-<section id="projects"><div class="wrap">
- <div class="section-head"><span class="section-label">Vulnerability implementation</span><h2>Projects — Security Fixes</h2><p>Each case includes its vulnerability focus, implementation evidence, source code, video demonstration and reflection. Replace placeholders with verified project links and YouTube Unlisted videos.</p></div>
+  <article class="card">
+   <span class="tag">Lab 1</span>
+   <h3 class="placeholder">[Lab title]</h3>
+   <p>[Short description of the lab activity and what you practised.]</p>
+   <div class="video-box">YouTube video for Lab 1</div>
+   <div class="reflection">
+    <strong>REFLECTION</strong>
+    <span class="placeholder">Add 2–3 sentences about what you learned.</span>
+   </div>
+  </article>
+
+  <article class="card">
+   <span class="tag">Lab 2</span>
+   <h3 class="placeholder">[Lab title]</h3>
+   <p>[Short description of the lab activity and what you practised.]</p>
+   <div class="video-box">YouTube video for Lab 2</div>
+   <div class="reflection">
+    <strong>REFLECTION</strong>
+    <span class="placeholder">Add 2–3 sentences about what you learned.</span>
+   </div>
+  </article>
+
+ </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="wrap">
+
+ <div class="section-head">
+  <span class="section-label">Vulnerability implementation</span>
+  <h2>Projects — Security Fixes</h2>
+  <p>
+   Each case includes its vulnerability focus, implementation evidence,
+   source code, video demonstration and reflection. Replace placeholders
+   with verified project links and YouTube Unlisted videos.
+  </p>
+ </div>
+
  <div class="grid">
-  <article class="card"><span class="tag">Flaw 1 · Ahli 3</span><h3>Unsafe File Upload &amp; Model Deserialization</h3><p>Implement secure file upload, safe deserialization and input validation to reduce the risk from untrusted files and data.</p><div class="video-box">YouTube video for Fix 1</div><div class="actions"><a class="button secondary" href="#projects">Live code: add link</a><a class="button secondary" href="#projects">View on GitHub</a></div><div class="reflection"><strong>REFLECTION</strong><span class="placeholder">Add 2–3 sentences about the implementation and test results.</span></div></article>
-  <article class="card"><span class="tag">Flaw 2 · Ahli 1</span><h3>Broken Object Level Authorization (BOLA / IDOR)</h3><p>Construct a DFD, identify trust boundaries, build a STRIDE threat matrix, enforce RBAC and complete mediation.</p><div class="video-box">YouTube video for Fix 2</div><div class="actions"><a class="button secondary" href="#projects">Live code: add link</a><a class="button secondary" href="#projects">View on GitHub</a></div><div class="reflection"><strong>REFLECTION</strong><span class="placeholder">Add 2–3 sentences about the implementation and test results.</span></div></article>
-  <article class="card"><span class="tag">Flaw 3 · Ahli 2</span><h3>Dynamic SQL Injection</h3><p>Implement prepared statements to prevent unsafe user input from changing SQL query structure.</p><div class="video-box">YouTube video for Fix 3</div><div class="actions"><a class="button secondary" href="#projects">Live code: add link</a><a class="button secondary" href="#projects">View on GitHub</a></div><div class="reflection"><strong>REFLECTION</strong><span class="placeholder">Add 2–3 sentences about the implementation and test results.</span></div></article>
-  <article class="card"><span class="tag">Flaw 4 · Ahli 3</span><h3>Command Injection &amp; SSRF</h3><p>Apply URL whitelisting, input validation and secure command handling.</p><div class="video-box">YouTube video for Fix 4</div><div class="actions"><a class="button secondary" href="#projects">Live code: add link</a><a class="button secondary" href="#projects">View on GitHub</a></div><div class="reflection"><strong>REFLECTION</strong><span class="placeholder">Add 2–3 sentences about the implementation and test results.</span></div></article>
-  <article class="card"><span class="tag">Flaw 5 · Ahli 4</span><h3>Broken JWT Verification &amp; Hardcoded Secrets</h3><p>Remove hardcoded secrets and enforce JWT authentication. The secure verifier rejects unsigned or invalid tokens and uses a secret supplied through secure configuration.</p><div class="video-box">YouTube video for Fix 5</div><div class="actions"><a class="button secondary" href="#projects">Live code: add link</a><a class="button" href="https://github.com/insiiy/phish-and-chips-deepdetect-ai" target="_blank" rel="noopener">View on GitHub</a></div><div class="reflection"><strong>REFLECTION</strong><span class="placeholder">Add 2–3 sentences about your secure JWT implementation and test results.</span></div></article>
-  <article class="card"><span class="tag">Flaw 6 · Ahli 2</span><h3>Cross-Site Request Forgery (CSRF)</h3><p>Implement CSRF tokens and secure cookie flags to protect sensitive state-changing requests.</p><div class="video-box">YouTube video for Fix 6</div><div class="actions"><a class="button secondary" href="#projects">Live code: add link</a><a class="button secondary" href="#projects">View on GitHub</a></div><div class="reflection"><strong>REFLECTION</strong><span class="placeholder">Add 2–3 sentences about the implementation and test results.</span></div></article>
+
+  <!-- FLAW 1 -->
+  <article class="card">
+   <span class="tag">Flaw 1 · Ahli 3</span>
+   <h3>Unsafe File Upload &amp; Model Deserialization</h3>
+   <p>
+    Implement secure file upload, safe deserialization and input validation
+    to reduce the risk from untrusted files and data.
+   </p>
+
+   <div class="video-box">YouTube video for Fix 1</div>
+
+   <div class="actions">
+    <a class="button secondary" href="#projects">Live code: add link</a>
+    <a class="button secondary" href="#projects">View on GitHub</a>
+   </div>
+
+   <div class="reflection">
+    <strong>REFLECTION</strong>
+    <span class="placeholder">Add 2–3 sentences about the implementation and test results.</span>
+   </div>
+  </article>
+
+  <!-- FLAW 2: AHLI 1 / SHARAMANISHAA -->
+  <article class="card">
+   <span class="tag">Flaw 2 · Ahli 1 — Sharamanishaa</span>
+
+   <h3>Broken Object Level Authorization (BOLA / IDOR)</h3>
+
+   <p>
+    Investigate how unauthorized users may access other users' forensic reports
+    through manipulated object IDs. Apply server-side authorization checks,
+    report ownership verification, RBAC and Complete Mediation to protect
+    sensitive information.
+   </p>
+
+   <!-- FLAW 2 YOUTUBE VIDEO -->
+   <iframe
+    class="video"
+    src="https://www.youtube.com/embed/a23ZNEgKB8M"
+    title="Flaw 2 - BOLA IDOR Demonstration by Sharamanishaa"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+   </iframe>
+
+   <div class="actions">
+
+    <a class="button"
+       href="https://github.com/insiiy/phish-and-chips-deepdetect-ai/tree/main/source-code/flaw-2-bola-idor"
+       target="_blank" rel="noopener">
+       View Flaw 2 on GitHub
+    </a>
+
+    <a class="button secondary"
+       href="https://github.com/insiiy/phish-and-chips-deepdetect-ai/tree/main/source-code/flaw-2-bola-idor/fixed"
+       target="_blank" rel="noopener">
+       Fixed Code
+    </a>
+
+    <a class="button secondary"
+       href="https://github.com/insiiy/phish-and-chips-deepdetect-ai/tree/main/source-code/flaw-2-bola-idor/tests"
+       target="_blank" rel="noopener">
+       Test Code
+    </a>
+
+    <a class="button secondary"
+       href="https://github.com/insiiy/phish-and-chips-deepdetect-ai/blob/main/source-code/flaw-2-bola-idor/mitigation.md"
+       target="_blank" rel="noopener">
+       Mitigation
+    </a>
+
+   </div>
+
+   <div class="reflection">
+    <strong>REFLECTION</strong>
+    Through this implementation, I learned how BOLA/IDOR vulnerabilities
+    can expose sensitive information when proper authorization checks are
+    missing. I also learned the importance of Data Flow Diagrams, Trust
+    Boundaries and STRIDE threat analysis in identifying security risks.
+    By implementing server-side authorization and testing different access
+    scenarios, I gained a better understanding of how to protect users'
+    forensic reports from unauthorized access.
+   </div>
+  </article>
+
+  <!-- FLAW 3 -->
+  <article class="card">
+   <span class="tag">Flaw 3 · Ahli 2</span>
+   <h3>Dynamic SQL Injection</h3>
+   <p>
+    Implement prepared statements to prevent unsafe user input
+    from changing SQL query structure.
+   </p>
+
+   <div class="video-box">YouTube video for Fix 3</div>
+
+   <div class="actions">
+    <a class="button secondary" href="#projects">Live code: add link</a>
+    <a class="button secondary" href="#projects">View on GitHub</a>
+   </div>
+
+   <div class="reflection">
+    <strong>REFLECTION</strong>
+    <span class="placeholder">Add 2–3 sentences about the implementation and test results.</span>
+   </div>
+  </article>
+
+  <!-- FLAW 4 -->
+  <article class="card">
+   <span class="tag">Flaw 4 · Ahli 3</span>
+   <h3>Command Injection &amp; SSRF</h3>
+   <p>
+    Apply URL whitelisting, input validation and secure command handling.
+   </p>
+
+   <div class="video-box">YouTube video for Fix 4</div>
+
+   <div class="actions">
+    <a class="button secondary" href="#projects">Live code: add link</a>
+    <a class="button secondary" href="#projects">View on GitHub</a>
+   </div>
+
+   <div class="reflection">
+    <strong>REFLECTION</strong>
+    <span class="placeholder">Add 2–3 sentences about the implementation and test results.</span>
+   </div>
+  </article>
+
+  <!-- FLAW 5 -->
+  <article class="card">
+   <span class="tag">Flaw 5 · Ahli 4</span>
+   <h3>Broken JWT Verification &amp; Hardcoded Secrets</h3>
+   <p>
+    Remove hardcoded secrets and enforce JWT authentication.
+    The secure verifier rejects unsigned or invalid tokens and uses
+    a secret supplied through secure configuration.
+   </p>
+
+   <div class="video-box">YouTube video for Fix 5</div>
+
+   <div class="actions">
+    <a class="button secondary" href="#projects">Live code: add link</a>
+
+    <a class="button"
+       href="https://github.com/insiiy/phish-and-chips-deepdetect-ai"
+       target="_blank" rel="noopener">
+       View on GitHub
+    </a>
+   </div>
+
+   <div class="reflection">
+    <strong>REFLECTION</strong>
+    <span class="placeholder">Add 2–3 sentences about your secure JWT implementation and test results.</span>
+   </div>
+  </article>
+
+  <!-- FLAW 6 -->
+  <article class="card">
+   <span class="tag">Flaw 6 · Ahli 2</span>
+   <h3>Cross-Site Request Forgery (CSRF)</h3>
+   <p>
+    Implement CSRF tokens and secure cookie flags to protect
+    sensitive state-changing requests.
+   </p>
+
+   <div class="video-box">YouTube video for Fix 6</div>
+
+   <div class="actions">
+    <a class="button secondary" href="#projects">Live code: add link</a>
+    <a class="button secondary" href="#projects">View on GitHub</a>
+   </div>
+
+   <div class="reflection">
+    <strong>REFLECTION</strong>
+    <span class="placeholder">Add 2–3 sentences about the implementation and test results.</span>
+   </div>
+  </article>
+
  </div>
- <article class="panel" style="margin-top:16px"><span class="tag">Ahli 4 · Additional responsibility</span><h3>Static Application Security Testing (SAST)</h3><p>Run SAST scanning, review and filter false positives, then compile the SAST audit report. Add the actual tool/version, scan scope, findings and remediation details after the scan is completed.</p><p><strong>SAST report:</strong> <span class="placeholder">Add completed SAST audit report link.</span></p></article>
- <div class="panel" style="margin-top:16px"><span class="tag">Lecturer's task allocation</span><h3>Responsibility Summary</h3><div style="overflow-x:auto"><table class="role-table"><thead><tr><th>Member</th><th>Assigned flaws</th><th>Core technical responsibilities</th></tr></thead><tbody>
- <tr><td>Ahli 1 — Security Architect</td><td>Flaw 2: BOLA / IDOR</td><td>Construct DFD, identify Trust Boundaries, build STRIDE Threat Matrix, enforce RBAC and Complete Mediation.</td></tr>
- <tr><td>Ahli 2 — Web &amp; DB Auditor</td><td>Flaw 3: Dynamic SQL Injection; Flaw 6: CSRF</td><td>Implement Prepared Statements, CSRF Tokens and Secure Cookie Flags.</td></tr>
- <tr><td>Ahli 3 — Systems &amp; Ops Engineer</td><td>Flaw 1: Unsafe File Upload &amp; Model Deserialization; Flaw 4: Command Injection &amp; SSRF</td><td>Implement Secure File Upload, Safe Deserialization, Input Validation, URL Whitelisting and Secure Command Handling.</td></tr>
- <tr><td>Ahli 4 — API &amp; Crypto Specialist</td><td>Flaw 5: Broken JWT Verification &amp; Hardcoded Secrets</td><td>Remove Hardcoded Secrets, enforce JWT Authentication, run SAST Scanning, filter False Positives and compile SAST Audit Report.</td></tr>
- </tbody></table></div></div>
-</div></section>
 
-<section id="reflection"><div class="wrap"><div class="section-head"><span class="section-label">Synthesis &amp; takeaways</span><h2>Reflection &amp; Learning Journey</h2></div><div class="panel"><p class="placeholder">Write 3–4 sentences about what the group learned while identifying vulnerabilities, implementing secure fixes, testing the results and collaborating as a team. Replace this placeholder with your own reflection before submission.</p></div></div></section>
+ <!-- SAST -->
+ <article class="panel" style="margin-top:16px">
+  <span class="tag">Ahli 4 · Additional responsibility</span>
+  <h3>Static Application Security Testing (SAST)</h3>
+  <p>
+   Run SAST scanning, review and filter false positives, then compile
+   the SAST audit report. Add the actual tool/version, scan scope,
+   findings and remediation details after the scan is completed.
+  </p>
+  <p>
+   <strong>SAST report:</strong>
+   <span class="placeholder">Add completed SAST audit report link.</span>
+  </p>
+ </article>
 
-<section id="skills"><div class="wrap"><div class="section-head"><span class="section-label">Technical knowledge</span><h2>Skills &amp; Tech Stack</h2><p>Keep only the tools and skills actually used in the final project.</p></div><div class="skills"><span>Secure Coding</span><span>API Security</span><span>JWT Authentication</span><span>Cryptography</span><span>Python (if used)</span><span>Git &amp; GitHub</span><span>Security Testing</span><span>SAST</span><span>DFD</span><span>STRIDE</span><span>RBAC</span></div></div></section>
+ <!-- RESPONSIBILITY SUMMARY -->
+ <div class="panel" style="margin-top:16px">
+  <span class="tag">Lecturer's task allocation</span>
+  <h3>Responsibility Summary</h3>
 
-<section id="resources"><div class="wrap"><div class="section-head"><span class="section-label">References &amp; credits</span><h2>Resources &amp; Acknowledgement</h2></div><div class="panel"><p><strong>Resources:</strong> Add official documentation for the programming language, frameworks, libraries and SAST tool actually used, together with relevant security references.</p><p><strong>AI acknowledgement:</strong> AI tools were used to support planning, explanations and drafting. All code, test results, references and final decisions must be reviewed and verified by the project members.</p></div></div></section>
+  <div class="table-wrap">
+   <table class="role-table">
+
+    <thead>
+     <tr>
+      <th>Member</th>
+      <th>Assigned flaws</th>
+      <th>Core technical responsibilities</th>
+     </tr>
+    </thead>
+
+    <tbody>
+
+     <tr>
+      <td>Ahli 1 — Security Architect</td>
+      <td>Flaw 2: BOLA / IDOR</td>
+      <td>
+       Construct DFD, identify Trust Boundaries, build STRIDE Threat Matrix,
+       enforce RBAC and Complete Mediation.
+      </td>
+     </tr>
+
+     <tr>
+      <td>Ahli 2 — Web &amp; DB Auditor</td>
+      <td>Flaw 3: Dynamic SQL Injection; Flaw 6: CSRF</td>
+      <td>
+       Implement Prepared Statements, CSRF Tokens and Secure Cookie Flags.
+      </td>
+     </tr>
+
+     <tr>
+      <td>Ahli 3 — Systems &amp; Ops Engineer</td>
+      <td>Flaw 1: Unsafe File Upload &amp; Model Deserialization; Flaw 4: Command Injection &amp; SSRF</td>
+      <td>
+       Implement Secure File Upload, Safe Deserialization, Input Validation,
+       URL Whitelisting and Secure Command Handling.
+      </td>
+     </tr>
+
+     <tr>
+      <td>Ahli 4 — API &amp; Crypto Specialist</td>
+      <td>Flaw 5: Broken JWT Verification &amp; Hardcoded Secrets</td>
+      <td>
+       Remove Hardcoded Secrets, enforce JWT Authentication,
+       run SAST Scanning, filter False Positives and compile SAST Audit Report.
+      </td>
+     </tr>
+
+    </tbody>
+   </table>
+  </div>
+ </div>
+
+</div>
+</section>
+
+<!-- GROUP REFLECTION -->
+<section id="reflection">
+<div class="wrap">
+
+ <div class="section-head">
+  <span class="section-label">Synthesis &amp; takeaways</span>
+  <h2>Reflection &amp; Learning Journey</h2>
+ </div>
+
+ <div class="panel">
+  <p class="placeholder">
+   Write 3–4 sentences about what the group learned while identifying
+   vulnerabilities, implementing secure fixes, testing the results
+   and collaborating as a team. Replace this placeholder with your
+   own reflection before submission.
+  </p>
+ </div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="wrap">
+
+ <div class="section-head">
+  <span class="section-label">Technical knowledge</span>
+  <h2>Skills &amp; Tech Stack</h2>
+  <p>Keep only the tools and skills actually used in the final project.</p>
+ </div>
+
+ <div class="skills">
+  <span>Secure Coding</span>
+  <span>API Security</span>
+  <span>JWT Authentication</span>
+  <span>Cryptography</span>
+  <span>Python (if used)</span>
+  <span>Git &amp; GitHub</span>
+  <span>Security Testing</span>
+  <span>SAST</span>
+  <span>DFD</span>
+  <span>STRIDE</span>
+  <span>RBAC</span>
+  <span>BOLA / IDOR</span>
+  <span>Trust Boundaries</span>
+ </div>
+
+</div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+<div class="wrap">
+
+ <div class="section-head">
+  <span class="section-label">References &amp; credits</span>
+  <h2>Resources &amp; Acknowledgement</h2>
+ </div>
+
+ <div class="panel">
+  <p>
+   <strong>Resources:</strong>
+   Add official documentation for the programming language,
+   frameworks, libraries and SAST tool actually used, together
+   with relevant security references.
+  </p>
+
+  <p>
+   <strong>AI acknowledgement:</strong>
+   AI tools were used to support planning, explanations and drafting.
+   All code, test results, references and final decisions must be
+   reviewed and verified by the project members.
+  </p>
+ </div>
+
+</div>
+</section>
+
 </main>
-<footer><div class="wrap"><strong>PHISH &amp; CHIPS</strong><p>TTTN3133 Secure Programming · Set 4</p><p>Ts. Dr. Nur Hanis Sabrina Suhaimi</p><p>© 2026 · Universiti Kebangsaan Malaysia</p></div></footer>
+
+<!-- FOOTER -->
+<footer>
+<div class="wrap">
+ <strong>PHISH &amp; CHIPS</strong>
+ <p>TTTN3133 Secure Programming · Set 4</p>
+ <p>Ts. Dr. Nur Hanis Sabrina Suhaimi</p>
+ <p>© 2026 · Universiti Kebangsaan Malaysia</p>
+</div>
+</footer>
+
 </body>
 </html>
