@@ -1,7 +1,4 @@
-# Flaw 5 – Broken JWT Verification & Hardcoded Secrets
-
-Case Study 8: DeepDetect AI — TTTN3133 Secure Programming
-Group: PHISH & CHIPS · Member: Ahli 4 (API & Crypto Specialist)
+# Flaw 5 - Broken JWT Verification & Hardcoded Secrets
 
 ## Overview
 The API Gateway authenticates requests using JSON Web Tokens (JWT). Two weaknesses
