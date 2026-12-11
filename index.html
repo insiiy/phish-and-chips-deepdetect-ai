@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHISH & CHIPS | Secure Programming</title>
+<style>
+:root {
+  --navy:#172554; --blue:#3157a4; --gold:#e5a33b;
+  --paper:#f6f7fb; --ink:#172033; --muted:#667085;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:85px}
+body {margin:0;font-family:Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+nav {position:sticky;top:0;background:white;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #ddd;z-index:10}
+nav strong {color:var(--navy);letter-spacing:1px}
+nav a {text-decoration:none;color:#475467;font-weight:bold;margin:5px}
+nav a:hover {color:var(--blue)}
+.hero {background:linear-gradient(130deg,#14234c,#3157a4);color:white;padding:85px 8%}
+.hero h1 {font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.1;margin:15px 0}
+.hero p {max-width:720px;color:#e4eaf7;font-size:1.1rem}
+.tagline {color:#f6c66f;font-weight:bold;letter-spacing:3px}
+.pill {display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:7px 13px;margin:5px 5px 5px 0;font-size:.9rem}
+.btn {display:inline-block;background:var(--gold);color:#172033;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
+section {padding:65px 8%}
+section:nth-of-type(even) {background:#eef1f7}
+h2 {color:var(--navy);font-size:2rem;margin-bottom:8px}
+.intro {color:var(--muted);max-width:760px}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:25px}
+.card {background:white;padding:23px;border-radius:15px;border:1px solid #e3e7ef;box-shadow:0 8px 25px #17203310}
+.card h3 {color:var(--navy);margin-top:5px}
+.card p {color:#596579}
+.label {display:inline-block;background:#eaf0ff;color:var(--blue);padding:4px 10px;border-radius:20px;font-size:.8rem;font-weight:bold}
+.placeholder {color:#9a6700;font-style:italic}
+table {width:100%;border-collapse:collapse;background:white;margin-top:20px}
+th,td {padding:13px;text-align:left;border-bottom:1px solid #e3e7ef}
+th {background:#eaf0ff;color:var(--navy)}
+.video {width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#eee;margin-top:10px}
+.skills {display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.skills span {background:white;border:1px solid #ddd;border-radius:25px;padding:9px 14px}
+footer {background:#111c39;color:#d8e0f0;text-align:center;padding:30px}
+@media(max-width:650px) {
+ nav {padding:14px 5%}
+ nav a {font-size:.85rem}
+ section {padding:45px 6%}
+ table {font-size:.8rem}
+ th,td {padding:8px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>PHISH & CHIPS</strong>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#labs">Labs</a>
+    <a href="#projects">Projects</a>
+    <a href="#reflection">Reflection</a>
+    <a href="#skills">Skills</a>
+    <a href="#resources">Resources</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="tagline">TTTN3133 · SECURE PROGRAMMING · SET 4</div>
+  <h1>Security starts<br>with the details.</h1>
+  <p>Welcome to the e-Portfolio of PHISH & CHIPS. This portfolio showcases our Secure Programming project, the vulnerabilities we investigated, the security fixes we implemented and our learning journey.</p>
+  <div>
+    <span class="pill">PHISH & CHIPS</span>
+    <span class="pill">Set 4</span>
+    <span class="pill">UKM</span>
+  </div>
+  <a class="btn" href="#projects">Explore Our Project</a>
+</header>
+
+<section id="group">
+  <h2>Meet Our Team</h2>
+  <p class="intro">The members of PHISH & CHIPS for TTTN3133 Secure Programming.</p>
+  <table>
+    <thead><tr><th>Member</th><th>Matric Number</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>Yelfazira Binti Zulmi</td><td>A216320</td><td class="placeholder">To be confirmed</td></tr>
+      <tr><td>Husna Farzanah Binti Hairul Nizam</td><td>A216346</td><td class="placeholder">To be confirmed</td></tr>
+      <tr><td>Insiya Binti Juzar Ali</td><td>A216554</td><td>API & Crypto Specialist</td></tr>
+      <tr><td>Sharmanishaa A/P Anbananthan</td><td>A216743</td><td class="placeholder">To be confirmed</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Lecturer:</strong> Ts. Dr. Nur Hanis Sabrina Suhaimi</p>
+</section>
+
+<section id="labs">
+  <h2>Labs & Learning Activities</h2>
+  <p class="intro">A collection of our lab activities, practical exercises and demonstrations.</p>
+  <div class="grid">
+    <article class="card">
+      <span class="label">Lab 1</span>
+      <h3 class="placeholder">[Add lab title]</h3>
+      <p>[Add a short description of the activity.]</p>
+      <p><strong>Reflection:</strong> <span class="placeholder">Add your reflection.</span></p>
+      <p><strong>Video:</strong> <span class="placeholder">YouTube link to be added.</span></p>
+    </article>
+    <article class="card">
+      <span class="label">Lab 2</span>
+      <h3 class="placeholder">[Add lab title]</h3>
+      <p>[Add a short description of the activity.]</p>
+      <p><strong>Reflection:</strong> <span class="placeholder">Add your reflection.</span></p>
+      <p><strong>Video:</strong> <span class="placeholder">YouTube link to be added.</span></p>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Our Project: DeepDetect AI</h2>
+  <p class="intro"><strong>DeepDetect AI – Deepfake Forensics & Synthetic Media Authentication Platform.</strong> Our case study explores security vulnerabilities in a platform designed to analyse media and authenticate synthetic content. We identify the weaknesses, demonstrate their risks in a controlled environment and apply secure coding practices.</p>
+  <p><a href="https://github.com/insiiy/phish-and-chips-deepdetect-ai" target="_blank" rel="noopener">View Shared GitHub Repository</a></p>
+
+  <div class="grid">
+    <article class="card">
+      <span class="label">Fix 1</span>
+      <h3>Unsafe File Upload & Model Deserialization</h3>
+      <p>Focus: secure file validation and avoiding unsafe deserialization.</p>
+      <p><strong>Source code:</strong> <span class="placeholder">GitHub link to add</span></p>
+      <p><strong>Reflection:</strong> <span class="placeholder">Add 2–3 sentences.</span></p>
+      <p><strong>Video demo:</strong> <span class="placeholder">YouTube link to add</span></p>
+    </article>
+
+    <article class="card">
+      <span class="label">Fix 2</span>
+      <h3>Broken Object Level Authorization (BOLA/IDOR)</h3>
+      <p>Focus: ensuring users can only access reports they are authorised to view.</p>
+      <p><strong>Source code:</strong> <span class="placeholder">GitHub link to add</span></p>
+      <p><strong>Reflection:</strong> <span class="placeholder">Add 2–3 sentences.</span></p>
+      <p><strong>Video demo:</strong> <span class="placeholder">YouTube link to add</span></p>
+    </article>
+
+    <article class="card">
+      <span class="label">Fix 3</span>
+      <h3>Dynamic SQL Injection</h3>
+      <p>Focus: using parameterised queries instead of unsafe SQL construction.</p>
+      <p><strong>Source code:</strong> <span class="placeholder">GitHub link to add</span></p>
+      <p><strong>Reflection:</strong> <span class="placeholder">Add 2–3 sentences.</span></p>
+      <p><strong>Video demo:</strong> <span class="placeholder">YouTube link to add</span></p>
+    </article>
+
+    <article class="card">
+      <span class="label">Fix 4</span>
+      <h3>Command Injection & SSRF</h3>
+      <p>Focus: validating external URLs and avoiding unsafe command execution.</p>
+      <p><strong>Source code:</strong> <span class="placeholder">GitHub link to add</span></p>
+      <p><strong>Reflection:</strong> <span class="placeholder">Add 2–3 sentences.</span></p>
+      <p><strong>Video demo:</strong> <span class="placeholder">YouTube link to add</span></p>
+    </article>
+
+    <article class="card">
+      <span class="label">Fix 5 · Ahli 4</span>
+      <h3>Broken JWT Verification & Hardcoded Secrets</h3>
+      <p>Focus: rejecting unsigned or invalid JWTs, enforcing an explicit signing algorithm and loading secrets from secure configuration instead of hardcoding them in source code.</p>
+      <p><strong>Source code:</strong> <span class="placeholder">Add Flaw 5 GitHub link</span></p>
+      <p><strong>Reflection:</strong> <span class="placeholder">Add 2–3 sentences after implementation and testing.</span></p>
+      <p><strong>Video demo:</strong> <span class="placeholder">YouTube link to add</span></p>
+    </article>
+
+    <article class="card">
+      <span class="label">Fix 6</span>
+      <h3>CSRF on Watermark & Policy Settings</h3>
+      <p>Focus: protecting state-changing requests against cross-site request forgery.</p>
+      <p><strong>Source code:</strong> <span class="placeholder">GitHub link to add</span></p>
+      <p><strong>Reflection:</strong> <span class="placeholder">Add 2–3 sentences.</span></p>
+      <p><strong>Video demo:</strong> <span class="placeholder">YouTube link to add</span></p>
+    </article>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <span class="label">Security Review</span>
+    <h3>Static Application Security Testing (SAST)</h3>
+    <p>We will document the static analysis tool, scan scope, findings, false-positive review and recommended remediations after the group source code is available.</p>
+    <p><strong>SAST report:</strong> <span class="placeholder">Add report link when completed.</span></p>
+  </div>
+</section>
+
+<section id="reflection">
+  <h2>Reflection & Learning Journey</h2>
+  <div class="card">
+    <p class="placeholder">To be completed by the group: write 3–4 sentences about what you learned while identifying vulnerabilities, implementing secure fixes, testing the code and working as a team.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills & Technologies</h2>
+  <p class="intro">Technologies and skills developed throughout the project. Update this list to reflect what was actually used.</p>
+  <div class="skills">
+    <span>Secure Coding</span>
+    <span>API Security</span>
+    <span>JWT Authentication</span>
+    <span>Cryptography</span>
+    <span>Python (if used)</span>
+    <span>Git & GitHub</span>
+    <span>Security Testing</span>
+    <span>Semgrep / SAST (if used)</span>
+  </div>
+</section>
+
+<section id="resources">
+  <h2>Resources & Acknowledgement</h2>
+  <div class="card">
+    <p><strong>References:</strong> Add official documentation for the programming language, frameworks, security libraries and SAST tool actually used in the project.</p>
+    <p><strong>AI acknowledgement:</strong> AI tools were used to support planning, explanations and drafting. All code, test results and final decisions should be reviewed and verified by the project members.</p>
+  </div>
+</section>
+
+<footer>
+  <strong>PHISH & CHIPS</strong>
+  <p>TTTN3133 Secure Programming · Set 4</p>
+  <p>Ts. Dr. Nur Hanis Sabrina Suhaimi</p>
+  <p>© 2026 PHISH & CHIPS</p>
+</footer>
+
+</body>
+</html>
