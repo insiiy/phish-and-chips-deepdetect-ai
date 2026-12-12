@@ -1,12 +1,12 @@
 """Secure diagnostics endpoint: validates a public IP and never invokes a shell."""
 from flask import Flask, request, jsonify
-from urlib.parse import urlparse
+from urllib.parse import urlparse
 import subprocess
 
 app = Flask(__name__)
 
 def validate_video_url(url):
-  parsed = urlparsed(url)
+  parsed = urlparse(url)
 
 if parsed.scheme != "https":
   raise ValueError("Only HTTPS URLs are allowed")
