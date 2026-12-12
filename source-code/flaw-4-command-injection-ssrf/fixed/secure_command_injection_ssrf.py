@@ -19,7 +19,7 @@ def diagnostics():
 
     # Check if input is not empty
     if not data or "url" not in data:
-      retutn jsonify({
+      return jsonify({
         "error": "Video URL is required"
       }), 400
 
