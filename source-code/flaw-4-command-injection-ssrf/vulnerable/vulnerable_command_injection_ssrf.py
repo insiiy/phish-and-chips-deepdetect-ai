@@ -11,7 +11,7 @@ def diagnostics():
     # VULNERABILITY:
     # User input is directly included in an OS command.
     # shell=True allows shell interpretation of the command.
-    os.system('ffmpeg -i' + url)
+    os.system("ffmpeg -i" + url)
     
     return jsonify({
         "message": "Diagnostic completed"
