@@ -48,9 +48,9 @@ def diagnostics():
         "message": "Video processed successfully"
       }),200
 
-    except ValueError as error:
+    except ValueError:
       return jsonify({
-        "error": str(error)
+        "error": "Invalid video URL"
       }),400
     
     except subprocess.TimeoutExpired:
