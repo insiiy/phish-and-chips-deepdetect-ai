@@ -1,5 +1,5 @@
 from flask import Flask, request, jsonify
-import os
+import subprocess
 
 app = Flask(__name__)
 
@@ -11,7 +11,10 @@ def diagnostics():
     # VULNERABILITY:
     # User input is directly included in an OS command.
     # shell=True allows shell interpretation of the command.
-    os.system("ffmpeg -i" + url)
+    subprocess.run(
+        'ffmpeg -i' + url,
+        shell=True
+    )
     
     return jsonify({
         "message": "Diagnostic completed"
