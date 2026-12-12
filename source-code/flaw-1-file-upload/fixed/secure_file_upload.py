@@ -1,65 +1,82 @@
-from flask import Flask, request, jsonify
-from werkzeug.utils import secure_filename
-from pathlib import Path
-import json
+import os
+import struct
 import uuid
+from pathlib import Path
+
+from flask import Flask, jsonify, request
+from safetensors.numpy import load_file
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
+# DEFENSE 1: Enforce maximum payload size (e.g., 10 MB) to prevent DoS
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 UPLOAD_FOLDER = Path("private_uploads")
 UPLOAD_FOLDER.mkdir(exist_ok=True)
 
-ALLOWED_EXTENSIONS = {".json"}
 
-app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
+def is_valid_safetensors_magic(file_stream) -> bool:
+    """ DEFENSE 2: Magic-number / Structural Header Validation. Safetensors files start with an 8-byte unsigned little-endian integer (N) representing the size of the JSON header, followed immediately by '{'. """
+    header_size_bytes = file_stream.read(8)
+    if len(header_size_bytes) < 8:
+        return False
 
-def allowed_file(filename):
-    return Path(filename).suffix.lower() in ALLOWED_EXTENSIONS
+    header_size = struct.unpack("<Q", header_size_bytes)[0]
 
-@app.route('/api/v1/models/upload', methods=['POST'])
-def upload_model():
+    # Sanity check: header shouldn't exceed 10MB or be 0
+    if header_size == 0 or header_size > 10 * 1024 * 1024:
+        return False
 
-    if 'file' not in request.files:
-        return jsonify({"error": "No file provided"}), 400
+    first_char = file_stream.read(1)
+    file_stream.seek(0)  # Reset stream pointer for subsequent reading
 
-    file = request.files['file']
+    return first_char == b"{"
 
-    if not file.filename:
-        return jsonify({"error": "Empty filename"}), 400
 
-    # FIX 1: Check the allowed file extension.
-    if not allowed_file(file.filename):
-        return jsonify({"error": "File type not allowed"}), 400
+@app.route("/api/v1/models/upload", methods=["POST"])
+def upload_model_secure():
+    if "model_file" not in request.files:
+        return jsonify({"error": "No model_file part in request"}), 400
 
-    # FIX 2: Read and validate the file as JSON.
-    try:
-        data = json.loads(file.read())
+    file = request.files["model_file"]
+    if file.filename == "":
+        return jsonify({"error": "No selected file"}), 400
 
-        # FIX 3: Validate the expected model structure.
-        if not isinstance(data, dict):
-            return jsonify({"error": "Invalid model format"}), 400
+    # DEFENSE 3: Validate file signature/magic bytes regardless of file extension
+    # Even if the user uploads 'my_model.custom' or 'weights.bin', its binary structure must match.
+    if not is_valid_safetensors_magic(file.stream):
+        return jsonify(
+            {"error": "Invalid file signature. File is not a valid Safetensors model."}
+        ), 415
 
-        if "model_name" not in data:
-            return jsonify({"error": "Missing model name"}), 400
+    # DEFENSE 4: Neutralize filename & prevent Path Traversal using UUIDs
+    original_name = secure_filename(file.filename)
+    safe_filename = f"{uuid.uuid4().hex}_{original_name}"
+    filepath = os.path.join(UPLOAD_FOLDER, safe_filename)
 
-    except (ValueError, UnicodeDecodeError):
-        return jsonify({"error": "Invalid JSON file"}), 400
+    file.save(filepath)
 
-    # FIX 4: Generate a random server-side filename.
-    safe_name = secure_filename(str(uuid.uuid4()) + ".json")
+    # DEFENSE 5: Use a data-only deserialization format (safetensors)
+    # Unlike pickle.load(), safetensors only parses raw tensor buffers and JSON metadata.
+    # It contains no opcodes and cannot execute arbitrary Python functions.
+    tensors = load_file(filepath)
 
-    # FIX 5: Store outside the public web directory.
-    destination = UPLOAD_FOLDER / safe_name
+    # Optional: Validate expected model layer keys for DeepDetectAI
+    if "detector.weight" not in tensors:
+        os.remove(filepath)
+        return jsonify(
+            {"error": "Model schema mismatch: missing 'detector.weight'"}
+        ), 400
 
-    destination.write_text(
-        json.dumps(data),
-        encoding="utf-8"
-    )
+    return jsonify(
+        {
+            "status": "success",
+            "message": "Model verified and safely loaded.",
+            "stored_as": safe_filename,
+            "loaded_layers": list(tensors.keys()),
+        }
+    ), 200
 
-    return jsonify({
-        "message": "Model uploaded successfully",
-        "filename": safe_name
-    }), 201
 
-if __name__ == '__main__':
-    app.run(debug=False)
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=6001, debug=False)
