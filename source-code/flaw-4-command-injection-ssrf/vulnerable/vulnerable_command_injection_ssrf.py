@@ -12,7 +12,7 @@ def diagnostics():
     # User input is directly included in an OS command.
     # shell=True allows shell interpretation of the command.
     subprocess.run(
-        'ffmpeg -i' + url,
+        ['ffmpeg','-i',url],
         shell=True
     )
     
