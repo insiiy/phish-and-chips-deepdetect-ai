@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DeepDetect AI - CSRF Testing</title>
+</head>
+
+<body>
+    <h1>DeepDetect AI - CSRF Testing</h1>
+    <p>Local security testing environment</p>
+
+    <h2>1. Administrator Login</h2>
+
+    <!-- Create a vulnerable admin session -->
+    <form action="http://127.0.0.1:5002/demo/login"
+          method="POST" target="_blank">
+        <button type="submit">Login Vulnerable API</button>
+    </form>
+
+    <br>
+
+    <!-- Create a secure admin session -->
+    <form action="http://127.0.0.1:5003/demo/login"
+          method="POST" target="_blank">
+        <button type="submit">Login Secure API</button>
+    </form>
+
+    <h2>2. CSRF Token Testing</h2>
+
+    <!-- Local vulnerable endpoint test -->
+    <form action="http://127.0.0.1:5002/api/v1/settings/watermark"
+          method="POST" target="_blank">
+
+        <input type="hidden" name="watermark_enabled" value="false">
+
+        <button type="submit">Test Vulnerable API</button>
+    </form>
+
+    <br>
+
+    <!-- Local secure endpoint test -->
+    <form action="http://127.0.0.1:5003/api/v1/settings/watermark"
+          method="POST" target="_blank">
+
+        <input type="hidden" name="watermark_enabled" value="false">
+
+        <button type="submit">Test Secure API</button>
+    </form>
+
+    <h2>3. SameSite Cookie Testing</h2>
+
+    <!-- Read-only session tests -->
+    <a href="http://127.0.0.1:5002/api/v1/settings/watermark"
+       target="_blank">Check Vulnerable Session</a>
+
+    <br><br>
+
+    <a href="http://127.0.0.1:5003/api/v1/settings/watermark"
+       target="_blank">Check Secure Session</a>
+
+</body>
+</html>
